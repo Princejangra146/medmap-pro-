@@ -1,0 +1,793 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mobile-first safety: prevent horizontal overflow */
+html, body, #root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Hide horizontal scrollbar for capsule scroller on mobile while keeping scroll */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Hide scrollbar for stats carousel */
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* SOS glow animation: alternates white and red with a soft outer glow */
+@keyframes sosGlow {
+  0% { color: #ffffff; filter: drop-shadow(0 0 0 rgba(239, 68, 68, 0)); }
+  50% { color: #ef4444; filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.85)); }
+  100% { color: #ffffff; filter: drop-shadow(0 0 0 rgba(239, 68, 68, 0)); }
+}
+
+.glow-sos {
+  animation: sosGlow 1.6s ease-in-out infinite;
+}
+
+/* Enhanced smooth page transitions */
+.route-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.route-fade-enter {
+  opacity: 0;
+  transform: translateY(20px) scale(0.98);
+  filter: blur(2px);
+}
+
+.route-fade-enter-active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+  transition: all 400ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.route-fade-exit {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.route-fade-exit-active {
+  opacity: 0;
+  transform: translateY(-20px) scale(0.98);
+  filter: blur(2px);
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global smooth transitions for all interactive elements */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, 
+              transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Enhanced button transitions */
+button, .btn, [role="button"] {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+button:hover, .btn:hover, [role="button"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+button:active, .btn:active, [role="button"]:active {
+  transform: translateY(0);
+  transition: all 0.1s ease;
+}
+
+/* Card hover effects */
+.card, .card-medmap {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.card:hover, .card-medmap:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Navigation transitions */
+nav, nav * {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Link transitions */
+a {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Input and form transitions */
+input, textarea, select {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Modal and dialog transitions */
+[data-state="open"] {
+  animation: modalOpen 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-state="closed"] {
+  animation: modalClose 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes modalOpen {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes modalClose {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+  }
+}
+
+/* Enhanced animation classes for smooth transitions */
+.animate-slide-up {
+  animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-fade-in-delayed {
+  animation: fadeInDelayed 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-pulse-gentle {
+  animation: pulseGentle 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-float-smooth {
+  animation: floatSmooth 3s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDelayed {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  50% {
+    opacity: 0.5;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGentle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+@keyframes shineLeftToRight {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes shineRightToLeft {
+  0% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes floatSmooth {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced focus states for accessibility */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+  transition: outline 0.2s ease;
+}
+
+/* Loading states */
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+/* Staggered animations for lists */
+.stagger-item {
+  animation: staggerIn 0.4s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.stagger-item:nth-child(1) { animation-delay: 0.1s; }
+.stagger-item:nth-child(2) { animation-delay: 0.2s; }
+.stagger-item:nth-child(3) { animation-delay: 0.3s; }
+.stagger-item:nth-child(4) { animation-delay: 0.4s; }
+.stagger-item:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes staggerIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Stronger glow for current location indicator */
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.8), 0 0 10px rgba(34, 197, 94, 0.7); }
+  60% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0), 0 0 16px rgba(34, 197, 94, 0.6); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0), 0 0 10px rgba(34, 197, 94, 0.0); }
+}
+
+.glow-location {
+  background-color: #22c55e; /* emerald-500 */
+  animation: pulseGlow 1.6s ease-out infinite;
+  border-radius: 9999px;
+}
+
+/* Hero banner styles */
+.hero-banner {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #ef4444; /* red base */
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+.hero-banner::before {
+  /* grid overlay */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.15) 1px, transparent 1px);
+  background-size: 42px 42px, 42px 42px;
+  pointer-events: none;
+}
+.hero-wave {
+  position: absolute;
+  left: 0; right: 0;
+  height: 12px;
+  background-repeat: repeat-x;
+  background-size: 32px 12px;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.06));
+}
+.hero-wave.top { top: 0; transform: translateY(-1px); }
+.hero-wave.bottom { bottom: 0; transform: translateY(1px) rotate(180deg); }
+.hero-wave { 
+  background-image: url('data:image/svg+xml;utf8,\
+  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="12" viewBox="0 0 32 12">\
+    <path d="M0,12 C4,12 4,0 8,0 C12,0 12,12 16,12 C20,12 20,0 24,0 C28,0 28,12 32,12 L32,12 L0,12 Z" fill="%23fff3e6"/>\
+  </svg>');
+}
+.hero-sticker {
+  transform: rotate(-8deg);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.18);
+}
+.hero-sticker.blue { background-color: #2563eb; color: #ffffff; }
+
+/* Impact banner (full-width) with purple waves */
+.impact-banner {
+  position: relative;
+  background: linear-gradient(180deg, rgba(74, 29, 150, 0.15), rgba(74, 29, 150, 0.2));
+}
+.impact-wave {
+  position: absolute;
+  left: 0; right: 0;
+  height: 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: 14px 10px;
+  background-image: radial-gradient(circle, #4a1d96 2.5px, rgba(0,0,0,0) 3px);
+}
+.impact-wave.top { top: 0; transform: translateY(-1px); }
+.impact-wave.bottom { bottom: 0; transform: translateY(1px); }
+
+/* Floating hover animation for hero logo */
+@keyframes floatY {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+  100% { transform: translateY(0); }
+}
+.float-hovering { animation: floatY 3s ease-in-out infinite; }
+.hero-sticker.green { background-color: #22c55e; color: #052e16; }
+
+/* Definition of the design system. All colors, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* MedMap Color Palette - Updated to solid colors */
+    --background: 0 0% 100%; /* White: #FFFFFF */
+    --foreground: 210 29% 24%; /* Dark Gray: #2C3E50 */
+
+    --card: 270 50% 95%; /* Light Lavender: #F4EEFB */
+    --card-foreground: 210 29% 24%; /* Dark Gray: #2C3E50 */
+
+    --popover: 0 0% 100%; /* White: #FFFFFF */
+    --popover-foreground: 210 29% 24%; /* Dark Gray: #2C3E50 */
+
+    /* Primary - Deep Purple */
+    --primary: 261 50% 40%; /* Deep Purple: #5A339F */
+    --primary-foreground: 0 0% 100%; /* White: #FFFFFF */
+
+    /* Secondary - Teal */
+    --secondary: 168 76% 42%; /* Teal: #1ABC9C */
+    --secondary-foreground: 0 0% 100%; /* White: #FFFFFF */
+
+    /* Light Lavender Background */
+    --muted: 270 50% 95%; /* Light Lavender: #F4EEFB */
+    --muted-foreground: 240 15% 60%; /* Medium Gray: #7F8C8D */
+
+    /* Accent - Bright Green for highlights */
+    --accent: 220 25% 85%; /* Light Gray for active states */
+    --accent-foreground: 220 25% 15%; /* Dark Gray: #2C3E50 */
+
+    /* Emergency Red */
+    --destructive: 6 78% 57%; /* Emergency Red: #E74C3C */
+    --destructive-foreground: 0 0% 100%; /* White: #FFFFFF */
+
+    --border: 270 60% 90%;
+    --input: 270 60% 96%;
+    --ring: 261 49% 43%;
+
+    /* Custom MedMap Variables - Updated to solid colors */
+    --medmap-purple: 261 50% 40%; /* Deep Purple: #5A339F */
+    --medmap-purple-dark: 261 50% 30%;
+    --medmap-purple-light: 270 50% 95%; /* Light Lavender: #F4EEFB */
+    --medmap-teal: 168 76% 42%; /* Teal: #1ABC9C */
+    --medmap-red: 6 78% 57%; /* Emergency Red: #E74C3C */
+    --medmap-dark: 210 29% 24%; /* Dark Gray: #2C3E50 */
+    --medmap-gray: 240 15% 60%; /* Medium Gray: #7F8C8D */
+
+    /* Navigation specific colors - Updated for the new design */
+    --nav-bg: 220 25% 15%; /* Dark Gray: #2C3E50 */
+    --nav-inactive: 0 0% 100%; /* White for inactive icons */
+    --nav-hover: 0 0% 100%; /* White for hover state */
+
+    /* Removed gradients - using solid colors only */
+    /* Shadows */
+    --shadow-card: 0 8px 32px hsl(261, 50%, 40% / 0.15);
+    --shadow-emergency: 0 4px 20px hsl(6, 78%, 57% / 0.2);
+    --shadow-float: 0 12px 40px hsl(261, 50%, 40% / 0.25);
+    --shadow-nav: 0 8px 32px hsl(220, 25%, 15% / 0.3);
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+}
+
+@layer components {
+  /* Custom Button Variants - Updated to use solid colors */
+  .btn-medmap {
+    background: hsl(var(--primary));
+    @apply text-primary-foreground font-medium rounded-2xl px-8 py-4 shadow-lg border-0;
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .btn-medmap:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-float);
+  }
+  
+  .btn-emergency {
+    background: linear-gradient(135deg, hsl(var(--destructive)) 0%, hsl(var(--medmap-red)) 50%, hsl(var(--destructive)) 100%);
+    @apply text-destructive-foreground font-medium rounded-2xl px-8 py-4;
+    box-shadow: var(--shadow-emergency);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .btn-emergency:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px hsl(var(--medmap-red) / 0.4);
+  }
+  
+  /* Card Styles - Updated to use gradient colors */
+  .card-medmap {
+    background: linear-gradient(135deg, hsl(var(--card) / 0.95) 0%, hsl(var(--muted) / 0.9) 50%, hsl(var(--card) / 0.95) 100%);
+    @apply rounded-3xl p-6 border-0 text-medmap-dark;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(20px);
+  }
+  
+  .card-medmap-location {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary) / 0.8) 50%, hsl(var(--primary)) 100%) !important;
+    color: hsl(var(--primary-foreground)) !important;
+    @apply rounded-3xl p-6 border-0;
+    box-shadow: var(--shadow-card);
+    backdrop-filter: blur(20px);
+  }
+  
+  .card-emergency {
+    background: linear-gradient(135deg, hsl(var(--destructive) / 0.15) 0%, hsl(var(--destructive) / 0.05) 50%, hsl(var(--destructive) / 0.15) 100%);
+    @apply border-destructive/30;
+  }
+
+  /* Custom Switch Styling */
+  .switch-purple[data-state="unchecked"] {
+    background-color: transparent !important;
+    border-color: hsl(var(--destructive)) !important;
+    border-width: 2px !important;
+  }
+  
+  .switch-purple[data-state="unchecked"] [data-radix-switch-thumb] {
+    background-color: hsl(var(--destructive)) !important;
+  }
+  
+  .switch-purple[data-state="checked"] [data-radix-switch-thumb] {
+    background-color: white !important;
+  }
+  
+  .switch-purple[data-state="checked"] {
+    background-color: hsl(var(--destructive)) !important;
+    border-color: hsl(var(--destructive)) !important;
+  }
+  
+  /* Icon Component Styles - Colorful Variations */
+  .icon-container {
+    @apply p-3 rounded-xl flex items-center justify-center;
+    transition: all 0.2s ease;
+  }
+  
+  .icon-container.purple {
+    @apply bg-medmap-purple text-white;
+  }
+  
+  .icon-container.teal {
+    @apply bg-medmap-secondary text-white;
+  }
+  
+  .icon-container.red {
+    @apply bg-medmap-emergency text-white;
+  }
+  
+  .icon-container.lavender {
+    background: hsl(var(--medmap-purple-light));
+    color: hsl(var(--medmap-purple));
+  }
+  
+  .icon-container:hover {
+    transform: scale(1.05);
+  }
+  
+  /* Animation Classes */
+  .animate-slide-up {
+    animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .animate-fade-in-delayed {
+    animation: fadeInDelayed 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s both;
+  }
+  
+  .animate-pulse-gentle {
+    animation: pulseGentle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-shine-left-to-right {
+    animation: shineLeftToRight 2s ease-in-out infinite;
+  }
+
+  .animate-shine-right-to-left {
+    animation: shineRightToLeft 2s ease-in-out infinite;
+  }
+}
+
+@layer utilities {
+  /* Custom Solid Colors - Removed gradients */
+  .bg-medmap-primary {
+    background: hsl(var(--primary));
+  }
+  
+  .bg-medmap-secondary {
+    background: hsl(var(--secondary));
+  }
+  
+  .bg-medmap-emergency {
+    background: hsl(var(--destructive));
+  }
+  
+  .bg-medmap-surface {
+    background: hsl(var(--muted));
+  }
+  
+  .bg-medmap-card {
+    background: hsl(var(--card));
+  }
+  
+  /* Text Colors */
+  .text-medmap-primary {
+    color: hsl(var(--primary));
+  }
+  
+  .text-medmap-secondary {
+    color: hsl(var(--secondary));
+  }
+  
+  /* Icon Color Variations - Brand Palette */
+  .icon-purple {
+    color: hsl(var(--medmap-purple));
+  }
+  
+  .icon-teal {
+    color: hsl(var(--medmap-teal));
+  }
+  
+  .icon-red {
+    color: hsl(var(--medmap-red));
+  }
+  
+  .icon-dark {
+    color: hsl(var(--medmap-dark));
+  }
+  
+  .icon-gray {
+    color: hsl(var(--medmap-gray));
+  }
+  
+  /* Icon Background Variations */
+  .icon-bg-purple {
+    background-color: hsl(var(--medmap-purple));
+    color: white;
+  }
+  
+  .icon-bg-teal {
+    background-color: hsl(var(--medmap-teal));
+    color: white;
+  }
+  
+  .icon-bg-red {
+    background-color: hsl(var(--medmap-red));
+    color: white;
+  }
+  
+  .icon-bg-lavender {
+    background-color: hsl(var(--medmap-purple-light));
+    color: hsl(var(--medmap-purple));
+  }
+  
+  /* Missing gradient class for MedMap */
+  .bg-gradient-medmap {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  }
+  
+  /* Icon Hover States */
+  .icon-hover-purple:hover {
+    color: hsl(var(--medmap-purple));
+    transition: color 0.2s ease;
+  }
+  
+  .icon-hover-teal:hover {
+    color: hsl(var(--medmap-teal));
+    transition: color 0.2s ease;
+  }
+  
+  .icon-hover-red:hover {
+    color: hsl(var(--medmap-red));
+    transition: color 0.2s ease;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDelayed {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGentle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes chainFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(5deg);
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-8px) rotate(-2deg);
+  }
+  75% {
+    transform: translateX(8px) rotate(2deg);
+  }
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
